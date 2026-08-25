@@ -35,7 +35,8 @@ public partial class NoRoarStunPlugin : BaseUnityPlugin
         [HarmonyPrefix]
         static void StartRoarEmitter_Prefix_OnEnter(StartRoarEmitter __instance)
         {
-            __instance.stunHero.Value = false;
+            if (GameManager.instance.sceneName != "Slab_10b") // First Sinner
+                __instance.stunHero.Value = false;
         }
 
         [HarmonyPatch(typeof(StartRoarEmitterV2))]
